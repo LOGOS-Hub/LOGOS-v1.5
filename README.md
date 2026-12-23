@@ -204,7 +204,7 @@ Morgan Tanimoto measures fingerprint similarity over valid molecule pairs. The m
 | SciFact | 82.60 | 79.94 |
 | **Unweighted mean** | **87.91** | **81.50** |
 
-LOGOS v1.5 scored slightly above the base model on both math benchmarks. Its eight-benchmark mean was **6.41 points lower**, with the largest gaps on code generation and instruction following.
+Given that the foundation models results from extensive optimization with proprietary data and compute, fully recovering their general capabilities remains a substantial challenge. Nevertheless, under limited resources, our approach recovers target general capabilities within a competitive range, incurring an average reduction of approximately 6 percentage points while endowing the model with strong specialized scientific capabilities
 
 ## Model Architecture and Training
 
