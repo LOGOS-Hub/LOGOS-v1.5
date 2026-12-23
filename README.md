@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.37338"><img src="pics/technical-report.png" alt="Technical Report" width="120" height="21"></a>&nbsp;
   <a href="https://huggingface.co/LOGOS-Hub/LOGOSv1.5"><img src="pics/huggingface.png" alt="Hugging Face · LOGOS-Hub" width="184" height="21"></a>&nbsp;
-  <a href="https://github.com/LOGOS-Hub/LOGOS"><img src="pics/github.png" alt="GitHub · LOGOS" width="120" height="21"></a>
+  <a href="https://github.com/LOGOS-Hub/LOGOS-v1.5"><img src="pics/github.png" alt="GitHub · LOGOS" width="120" height="21"></a>
 </p>
 
 <p align="center">
@@ -47,14 +47,12 @@ Of the **four pre-training streams** in Figure 2c, one contains general text and
 
 ## Task Templates
 
-These six **scientific-language tasks** correspond to Section 3.1 of the [technical report](https://arxiv.org/abs/2612.37338). Expand a task to see the instruction template and a complete training example.
+These six **scientific-language tasks** correspond to Section 3.1 of the [technical report](https://arxiv.org/abs/2612.37338). Expand a task to view its instruction template.
 
-Replace fields such as `{protein_sequence}` with your own data. Keep the tags in angle brackets as written. The **reference outputs** are training targets. Generated responses may differ.
+Replace fields such as `{protein_sequence}` with your own data. Keep the tags in angle brackets as written.
 
 <details>
 <summary><strong>01 · Pocket-conditioned ligand design</strong></summary>
-
-In this example, each pocket residue appears as a SMILES string between `<PocketS>` and `<PocketE>`. The reference pairs the annotated protein with a ligand, then gives the ligand alone on the `Answer:` line.
 
 **Instruction template**
 
@@ -68,31 +66,10 @@ Protein (chain {chain_id}) with binding-site residues annotated:
 Give the ligand as a single SMILES string.
 ```
 
-**Example instruction**
-
-```text
-Propose a small-molecule ligand for the binding pocket of the protein below.
-The pocket residues are marked inline and given in SMILES form. Output a single molecule.
-
-Protein (chain R) with binding-site residues annotated:
-<ProteinS>ATVQQLEGR<PocketS>C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N<PocketE>R<PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE>VD<PocketS>C([C@@H](C(=O)O)N)O<PocketE>KG<PocketS>C1=CC=C(C=C1)C[C@@H](C(=O)O)N<PocketE>DE<PocketS>C1=CC(=CC=C1C[C@@H](C(=O)O)N)O<PocketE><PocketS>CSCC[C@@H](C(=O)O)N<PocketE>KE<PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE>G<PocketS>CC(C)[C@@H](C(=O)O)N<PocketE><PocketS>C(C(=O)O)N<PocketE>I<PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>CSCC[C@@H](C(=O)O)N<PocketE><PocketS>C(C(=O)O)N<PocketE><PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>CSCC[C@@H](C(=O)O)N<PocketE><PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>C1C[C@H](NC1)C(=O)O<PocketE><PocketS>C([C@@H](C(=O)O)N)C(=O)O<PocketE><PocketS>C([C@@H](C(=O)O)N)S<PocketE><PocketS>CC[C@H](C)[C@@H](C(=O)O)N<PocketE>ITCDGKNLT<PocketS>CC[C@H](C)[C@@H](C(=O)O)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C(CC(=O)O)[C@@H](C(=O)O)N<PocketE><PocketS>C([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE>Q<PocketS>C1=CC=C(C=C1)C[C@@H](C(=O)O)N<PocketE>SCTLGEKFE<PocketS>C(CC(=O)O)[C@@H](C(=O)O)N<PocketE>T<PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>C([C@@H](C(=O)O)N)C(=O)O<PocketE><PocketS>C(C(=O)O)N<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE>KTQTVCNFTDGALV<PocketS>C(CC(=O)N)[C@@H](C(=O)O)N<PocketE>H<PocketS>C(CC(=O)N)[C@@H](C(=O)O)N<PocketE>EWDGKE<PocketS>C([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>CC[C@H](C)[C@@H](C(=O)O)N<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE>KLKDGKLV<PocketS>CC(C)[C@@H](C(=O)O)N<PocketE><PocketS>C(CC(=O)O)[C@@H](C(=O)O)N<PocketE><PocketS>C([C@@H](C(=O)O)N)S<PocketE><PocketS>CC(C)[C@@H](C(=O)O)N<PocketE>MNNVT<PocketS>C([C@@H](C(=O)O)N)S<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE>I<PocketS>C1=CC(=CC=C1C[C@@H](C(=O)O)N)O<PocketE>EKVE<ProteinE>
-
-Give the ligand as a single SMILES string.
-```
-
-**Reference output**
-
-```text
-<LOGOS><ProteinS>ATVQQLEGR<PocketS>C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N<PocketE>R<PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE>VD<PocketS>C([C@@H](C(=O)O)N)O<PocketE>KG<PocketS>C1=CC=C(C=C1)C[C@@H](C(=O)O)N<PocketE>DE<PocketS>C1=CC(=CC=C1C[C@@H](C(=O)O)N)O<PocketE><PocketS>CSCC[C@@H](C(=O)O)N<PocketE>KE<PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE>G<PocketS>CC(C)[C@@H](C(=O)O)N<PocketE><PocketS>C(C(=O)O)N<PocketE>I<PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>CSCC[C@@H](C(=O)O)N<PocketE><PocketS>C(C(=O)O)N<PocketE><PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>CSCC[C@@H](C(=O)O)N<PocketE><PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>C1C[C@H](NC1)C(=O)O<PocketE><PocketS>C([C@@H](C(=O)O)N)C(=O)O<PocketE><PocketS>C([C@@H](C(=O)O)N)S<PocketE><PocketS>CC[C@H](C)[C@@H](C(=O)O)N<PocketE>ITCDGKNLT<PocketS>CC[C@H](C)[C@@H](C(=O)O)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C(CC(=O)O)[C@@H](C(=O)O)N<PocketE><PocketS>C([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>CC(C)C[C@@H](C(=O)O)N<PocketE><PocketS>C(CCN)C[C@@H](C(=O)O)N<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE>Q<PocketS>C1=CC=C(C=C1)C[C@@H](C(=O)O)N<PocketE>SCTLGEKFE<PocketS>C(CC(=O)O)[C@@H](C(=O)O)N<PocketE>T<PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@@H](C(=O)O)N<PocketE><PocketS>C([C@@H](C(=O)O)N)C(=O)O<PocketE><PocketS>C(C(=O)O)N<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE>KTQTVCNFTDGALV<PocketS>C(CC(=O)N)[C@@H](C(=O)O)N<PocketE>H<PocketS>C(CC(=O)N)[C@@H](C(=O)O)N<PocketE>EWDGKE<PocketS>C([C@@H](C(=O)O)N)O<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>CC[C@H](C)[C@@H](C(=O)O)N<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE>KLKDGKLV<PocketS>CC(C)[C@@H](C(=O)O)N<PocketE><PocketS>C(CC(=O)O)[C@@H](C(=O)O)N<PocketE><PocketS>C([C@@H](C(=O)O)N)S<PocketE><PocketS>CC(C)[C@@H](C(=O)O)N<PocketE>MNNVT<PocketS>C([C@@H](C(=O)O)N)S<PocketE><PocketS>C[C@H]([C@@H](C(=O)O)N)O<PocketE><PocketS>C(C[C@@H](C(=O)O)N)CN=C(N)N<PocketE>I<PocketS>C1=CC(=CC=C1C[C@@H](C(=O)O)N)O<PocketE>EKVE<ProteinE><MoleculeS>Clc1ccc2nc(N3CCCCC3)c(-c3nnn[nH]3)c(-c3ccccc3)c2c1<MoleculeE></LOGOS>
-Answer: <MoleculeS>Clc1ccc2nc(N3CCCCC3)c(-c3nnn[nH]3)c(-c3ccccc3)c2c1<MoleculeE>
-```
-
 </details>
 
 <details>
 <summary><strong>02 · Protein ligand-binding site identification</strong></summary>
-
-This example uses the same protein as task 01, with the pocket annotations removed. The reference uses `<Search>` to mark the pocket and lists 55 residues by chain, amino acid, and 1-based position.
 
 **Instruction template**
 
@@ -105,30 +82,10 @@ Protein (chain {chain_id}): <ProteinS>{protein_sequence}<ProteinE>
 List each binding-site residue by chain, amino acid, and 1-indexed position (e.g., {chain_id}:L15), ordered by position.
 ```
 
-**Example instruction**
-
-```text
-From the sequence alone, predict the residues that line a binding pocket.
-The pocket consists of residues that are spatially adjacent in the folded structure but need not be contiguous in sequence. Positions are 1-indexed.
-
-Protein (chain R): <ProteinS>ATVQQLEGRWRLVDSKGFDEYMKELGVGIALRKMGAMAKPDCIITCDGKNLTIKTESTLKTTQFSCTLGEKFEETTADGRKTQTVCNFTDGALVQHQEWDGKESTITRKLKDGKLVVECVMNNVTCTRIYEKVE<ProteinE>
-
-List each binding-site residue by chain, amino acid, and 1-indexed position (e.g., R:L15), ordered by position.
-```
-
-**Reference output**
-
-```text
-<LOGOS><ProteinS>ATVQQLEGRWRLVDSKGFDEYMKELGVGIALRKMGAMAKPDCIITCDGKNLTIKTESTLKTTQFSCTLGEKFEETTADGRKTQTVCNFTDGALVQHQEWDGKESTITRKLKDGKLVVECVMNNVTCTRIYEKVE<ProteinE><Search><ProteinS>ATVQQLEGR<PocketS>W<PocketE>R<PocketS>L<PocketE>VD<PocketS>S<PocketE>KG<PocketS>F<PocketE>DE<PocketS>Y<PocketE><PocketS>M<PocketE>KE<PocketS>L<PocketE>G<PocketS>V<PocketE><PocketS>G<PocketE>I<PocketS>A<PocketE><PocketS>L<PocketE><PocketS>R<PocketE><PocketS>K<PocketE><PocketS>M<PocketE><PocketS>G<PocketE><PocketS>A<PocketE><PocketS>M<PocketE><PocketS>A<PocketE><PocketS>K<PocketE><PocketS>P<PocketE><PocketS>D<PocketE><PocketS>C<PocketE><PocketS>I<PocketE>ITCDGKNLT<PocketS>I<PocketE><PocketS>K<PocketE><PocketS>T<PocketE><PocketS>E<PocketE><PocketS>S<PocketE><PocketS>T<PocketE><PocketS>L<PocketE><PocketS>K<PocketE><PocketS>T<PocketE><PocketS>T<PocketE>Q<PocketS>F<PocketE>SCTLGEKFE<PocketS>E<PocketE>T<PocketS>T<PocketE><PocketS>A<PocketE><PocketS>D<PocketE><PocketS>G<PocketE><PocketS>R<PocketE>KTQTVCNFTDGALV<PocketS>Q<PocketE>H<PocketS>Q<PocketE>EWDGKE<PocketS>S<PocketE><PocketS>T<PocketE><PocketS>I<PocketE><PocketS>T<PocketE><PocketS>R<PocketE>KLKDGKLV<PocketS>V<PocketE><PocketS>E<PocketE><PocketS>C<PocketE><PocketS>V<PocketE>MNNVT<PocketS>C<PocketE><PocketS>T<PocketE><PocketS>R<PocketE>I<PocketS>Y<PocketE>EKVE<ProteinE></LOGOS>
-Answer: R:W10, R:L12, R:S15, R:F18, R:Y21, R:M22, R:L25, R:V27, R:G28, R:A30, R:L31, R:R32, R:K33, R:M34, R:G35, R:A36, R:M37, R:A38, R:K39, R:P40, R:D41, R:C42, R:I43, R:I53, R:K54, R:T55, R:E56, R:S57, R:T58, R:L59, R:K60, R:T61, R:T62, R:F64, R:E74, R:T76, R:A77, R:D78, R:G79, R:R80, R:Q95, R:Q97, R:S104, R:T105, R:I106, R:T107, R:R108, R:V117, R:E118, R:C119, R:V120, R:C126, R:T127, R:R128, R:Y130
-```
-
 </details>
 
 <details>
 <summary><strong>03 · Retrosynthesis prediction</strong></summary>
-
-The example shows one disconnection. The `<ReverseReact>` tag separates the product from two reactants, each in its own `<MoleculeS>` and `<MoleculeE>` pair.
 
 **Instruction template**
 
@@ -141,30 +98,10 @@ Product: <MoleculeS>{product_smiles}<MoleculeE>
 List the reactant SMILES strings.
 ```
 
-**Example instruction**
-
-```text
-Suggest reactants that would yield the following product.
-Give only one disconnection, not a full route.
-
-Product: <MoleculeS>CC(C)OC(=O)c1ccccc1S<MoleculeE>
-
-List the reactant SMILES strings.
-```
-
-**Reference output**
-
-```text
-<LOGOS><MoleculeS>CC(C)OC(=O)c1ccccc1S<MoleculeE><ReverseReact><MoleculeS>CC(C)O<MoleculeE><MoleculeS>O=C(O)c1ccccc1S<MoleculeE></LOGOS>
-Answer: <MoleculeS>CC(C)O<MoleculeE><MoleculeS>O=C(O)c1ccccc1S<MoleculeE>
-```
-
 </details>
 
 <details>
 <summary><strong>04 · Unconditional material generation</strong></summary>
-
-The instruction specifies the format and leaves the choice of components open. Here `Answer:` comes first. The tagged material contains one metal cluster and three organic linkers.
 
 **Instruction template** · No fields to replace
 
@@ -175,18 +112,10 @@ The framework uses a single type of metal cluster, which may be repeated, togeth
 Report only the tagged material sequence, ending with <MaterialE>.
 ```
 
-**Reference output**
-
-```text
-Answer: <LOGOS><MaterialS><MetalS>[Cu+][Cu+]<MetalE><MoleculeS>Nc1cncc(N)c1-c1ccc(-c2c(N)cncc2N)cc1<MoleculeE><MoleculeS>Nc1cc(C(=O)[O-])cc(N)c1C#Cc1c(N)cc(C(=O)[O-])cc1N<MoleculeE><MoleculeS>Nc1cc(C(=O)[O-])cc(N)c1-c1ccc(-c2c(N)cc(C(=O)[O-])cc2N)cc1<MoleculeE><MaterialE></LOGOS>
-```
-
 </details>
 
 <details>
 <summary><strong>05 · De novo antibody design from an antigen</strong></summary>
-
-The antigen is the only sequence in the instruction. The reference gives the full antibody heavy chain as a continuous sequence without internal region tags.
 
 **Instruction template**
 
@@ -199,30 +128,10 @@ Antigen protein: <ProteinS>{antigen_sequence}<ProteinE>
 In the Answer: line, enclose the antibody heavy chain sequence between <AntibodyS> and <AntibodyE>.
 ```
 
-**Example instruction**
-
-```text
-Generate the antibody heavy chain sequence of an antibody that interacts with the antigen shown below.
-Provide the antibody sequence as a continuous amino acid string without internal region annotations.
-
-Antigen protein: <ProteinS>KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL<ProteinE>
-
-In the Answer: line, enclose the antibody heavy chain sequence between <AntibodyS> and <AntibodyE>.
-```
-
-**Reference output**
-
-```text
-<LOGOS><ProteinS>KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL<ProteinE><AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVTGDSITSDYWSWIRKFPGNRLEYMGYVSYSGSTYYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYCANWDGDYWGQGTLVTVSAA<AntibodyE></LOGOS>
-Answer: <AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVTGDSITSDYWSWIRKFPGNRLEYMGYVSYSGSTYYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYCANWDGDYWGQGTLVTVSAA<AntibodyE>
-```
-
 </details>
 
 <details>
 <summary><strong>06 · Antigen-conditioned CDR design</strong></summary>
-
-This example uses the same antigen and reference heavy chain as task 05. The framework contains three `<CDR>` markers. The reference includes two `<LOGOS>` statements and marks H1, H2, and H3 separately in the final answer.
 
 **Instruction template**
 
@@ -234,26 +143,6 @@ Antigen protein: <ProteinS>{antigen_sequence}<ProteinE>
 Antibody framework: <AntibodyS>{framework_1}<CDR>{framework_2}<CDR>{framework_3}<CDR>{framework_4}<AntibodyE>
 
 Output only one tagged heavy chain; delimit CDR1, CDR2, and CDR3 with <H1S>/<H1E>, <H2S>/<H2E>, and <H3S>/<H3E>.
-```
-
-**Example instruction**
-
-```text
-Given the antigen and the antibody heavy-chain framework below, generate the three complementarity-determining regions.
-The <CDR> placeholders occur in CDR1-to-CDR3 order; retain all unmasked framework residues.
-
-Antigen protein: <ProteinS>KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL<ProteinE>
-Antibody framework: <AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVT<CDR>WSWIRKFPGNRLEYMGY<CDR>YYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYC<CDR>WGQGTLVTVSAA<AntibodyE>
-
-Output only one tagged heavy chain; delimit CDR1, CDR2, and CDR3 with <H1S>/<H1E>, <H2S>/<H2E>, and <H3S>/<H3E>.
-```
-
-**Reference output**
-
-```text
-<LOGOS><ProteinS>KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL<ProteinE><AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVT<CDR>WSWIRKFPGNRLEYMGY<CDR>YYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYC<CDR>WGQGTLVTVSAA<AntibodyE></LOGOS>
-<LOGOS><AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVT<CDR>WSWIRKFPGNRLEYMGY<CDR>YYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYC<CDR>WGQGTLVTVSAA<AntibodyE><Recover><AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVT<H1S>GDSITSDY<H1E>WSWIRKFPGNRLEYMGY<H2S>VSYSGST<H2E>YYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYC<H3S>ANWDGDY<H3E>WGQGTLVTVSAA<AntibodyE></LOGOS>
-Answer: <AntibodyS>DVQLQESGPSLVKPSQTLSLTCSVT<H1S>GDSITSDY<H1E>WSWIRKFPGNRLEYMGY<H2S>VSYSGST<H2E>YYNPSLKSRISITRDTSKNQYYLDLNSVTTEDTATYYC<H3S>ANWDGDY<H3E>WGQGTLVTVSAA<AntibodyE>
 ```
 
 </details>
