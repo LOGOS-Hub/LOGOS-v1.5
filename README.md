@@ -172,7 +172,7 @@ Lower Vina scores are better. Dashes mark settings outside the v1 grammar. For b
 
 ### Natural-language scientific tasks
 
-Each task in **TheBioCollection** has 100 test items. EM means exact match. For DNA and RNA annotation, full JSON EM requires the coordinates, labels, and sequence fields to match the reference.
+EM means exact match. For DNA and RNA annotation, full JSON EM requires the coordinates, labels, and sequence fields to match the reference.
 
 | Task | Metric | Qwen3.5-35B-A3B | LOGOS v1.5 |
 | --- | --- | ---: | ---: |
