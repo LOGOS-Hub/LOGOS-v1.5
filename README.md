@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.37338"><img src="pics/technical-report.png" alt="Technical Report" width="120" height="21"></a>&nbsp;
-  <a href="https://huggingface.co/LOGOS-Hub/LOGOSv1.5"><img src="pics/huggingface.png" alt="Hugging Face · LOGOS-Hub" width="184" height="21"></a>&nbsp;
+  <a href="https://huggingface.co/LOGOS-Hub/models"><img src="pics/huggingface.png" alt="Hugging Face · LOGOS-Hub" width="184" height="21"></a>&nbsp;
   <a href="https://github.com/LOGOS-Hub/LOGOS-v1.5"><img src="pics/github.png" alt="GitHub · LOGOS" width="120" height="21"></a>
 </p>
 
